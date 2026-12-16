@@ -685,3 +685,89 @@ ul.checks li svg { color: var(--primary); margin-top: 3px; stroke-width: 2.25; }
 @media (max-width: 900px) { .pillar { gap: var(--space-3); } .pillar-copy { max-width: none; } .ui-screen { max-width: 390px; } }
 .ui-more { align-self: flex-start; } .ui-chips, .ui-coll { width: 100%; }
 .pillar > * { min-width: 0; } @media (max-width: 900px) { .pillar { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Runde 22: Ausschnitte im Handyrahmen, kompakteres Raster, ruhigerer Rhythmus ---------- */
+/* Text und Ausschnitt als Einheit zentriert, kein Loch auf breiten Bildschirmen */
+.pillar { grid-template-columns: minmax(0, 500px) 360px; justify-content: center; gap: 96px; margin-bottom: 64px; }
+.pillar.reverse { grid-template-columns: 360px minmax(0, 500px); }
+.pillar.reverse .pillar-copy { order: 2; justify-self: start; }
+.pillar-copy { max-width: none; }
+/* Oberer Teil eines Handys, unten weich ausgeblendet: hebt sich klar ab und passt zur Vorschau im Einstieg */
+.phone-frag { position: relative; width: 100%; max-width: 360px; background: #2b2430; padding: 10px 10px 0; border-radius: 46px 46px 0 0;
+  box-shadow: 0 30px 60px rgb(74 63 74 / .18), 0 10px 24px rgb(155 114 207 / .16); }
+.phone-frag .ui-screen { max-width: none; border-radius: 36px 36px 0 0; box-shadow: none; padding-top: 20px; max-height: 600px; overflow: hidden; }
+.phone-frag .ui-screen.fade::after { content: none; }
+.phone-frag::after { content: ""; position: absolute; left: -40px; right: -40px; bottom: -2px; height: 140px; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(250 248 245 / 0), var(--background) 80%); }
+@supports (color: oklch(0 0 0)) {
+  .phone-frag::after { background: linear-gradient(to bottom, oklch(0.985 0.008 60 / 0), oklch(0.985 0.008 60) 80%); }
+}
+.pillar-visual { padding: 0; }
+
+/* Rhythmus: Abschnitte 80 px Abstand (Handy 64), Unterabschnitte 64 (Handy 48) */
+:root { --section-y: 40px; }
+@media (max-width: 900px) {
+  .pillar, .pillar.reverse { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-bottom: 48px; }
+  .pillar.reverse .pillar-copy { order: 0; }
+  .pillar-visual { padding: 0 var(--space-2); }
+  .phone-frag { max-width: 340px; }
+}
+@media (max-width: 600px) { :root { --section-y: 32px; } }
+
+/* Fragen: kein dunkles Aufblitzen beim Antippen (Safari) */
+.faq summary { -webkit-tap-highlight-color: transparent; border-radius: 6px; }
+.faq summary:focus { outline: none; }
+.faq summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+.phone-frag::after { left: -24px; right: -24px; }
+main { overflow-x: clip; }
+.phone-frag::after { left: -80px; right: -80px; height: 180px; }
+.phone-frag { box-shadow: none; } .phone-frag::after { bottom: -1px; height: 160px; }
+
+/* ===== Runde 23: echte Kopfzeile in den App-Ausschnitten, Text oben ausgerichtet ===== */
+.phone-frag .ui-screen { padding: 0 16px 16px; }
+.frag-status, .frag-hdr { margin: 0 -16px; flex-shrink: 0; }
+.frag-status { display: flex; align-items: center; justify-content: space-between; padding: 14px 26px 6px; font-size: 14px; font-weight: 600; background: #fef8f5; }
+.frag-island { width: 88px; height: 26px; background: #2b2430; border-radius: 999px; }
+.frag-status .app-sys i { width: 3px; } .frag-status .app-sys b { width: 20px; height: 10px; }
+.frag-hdr { display: flex; align-items: center; gap: 12px; padding: 12px 18px 14px; background: linear-gradient(90deg, #fdede3 0%, #ffefec 30%, #fef0f3 50%, #f6e8f0 75%, #f0e3ed 100%); margin-bottom: 4px; }
+.frag-av { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--primary); box-shadow: 0 2px 8px rgb(60 40 70 / .08); flex-shrink: 0; }
+.frag-av svg { width: 24px; height: 24px; }
+.frag-hdr strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.1; }
+.frag-hdr small { color: var(--muted-foreground); font-size: 12.5px; }
+.frag-card { background: linear-gradient(180deg, #f9edf7, #fdf6f9); border: 1px solid #f0dbe8; border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+.frag-card > b { display: flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 16px; }
+.frag-card > b svg { width: 18px; height: 18px; }
+.frag-seg { display: flex; background: #fff; border: 1px solid #eee3ea; border-radius: 999px; padding: 4px; flex-shrink: 0; }
+.frag-seg span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 7px 4px; border-radius: 999px; font-weight: 600; font-size: 13px; color: var(--foreground); white-space: nowrap; }
+.frag-seg span svg { width: 15px; height: 15px; }
+.frag-seg span.on { background: #8b6ebd; color: #fff; }
+.pillar, .pillar.reverse { align-items: start; }
+.pillar-copy { padding-top: 72px; }
+@media (max-width: 900px) { .pillar-copy { padding-top: 0; } }
+@media (max-width: 600px) { .phone-frag .ui-screen { padding: 0 12px 12px; } .frag-status, .frag-hdr { margin: 0 -12px; } }
+.phone-frag .ui-screen { max-height: 680px; }
+@media (max-width: 600px) { .phone-frag .ui-screen { max-height: 560px; } }
+
+/* Runde 24: Häkchenlisten wie Fließtext (gleiche Größe und Farbe) */
+ul.checks li { font-size: inherit; line-height: 1.6; color: var(--muted-foreground); }
+.pillar-copy ul.checks, .memories-copy ul.checks { font-size: 1.0625rem; }
+ul.checks li svg { margin-top: 5px; flex-shrink: 0; }
+@media (max-width: 600px) { .pillar-copy ul.checks, .memories-copy ul.checks { font-size: 1rem; } }
+
+/* Runde 25 (UI/UX-Check): Schwerpunkte auf derselben Kante wie alle anderen Abschnitte */
+@media (min-width: 901px) {
+  .pillar { grid-template-columns: minmax(0, 1fr) 360px; justify-content: stretch; gap: 112px; }
+  .pillar.reverse { grid-template-columns: 360px minmax(0, 1fr); }
+  .pillar-copy { max-width: 600px; }
+}
+
+/* Runde 26: Momente-Etiketten als Kartenfuß (nicht wie ein Knopf) */
+.moment .moment-tag { justify-self: stretch; background: none; border-radius: 0; padding: 12px 0 0; border-top: 1px solid #f0e4ea; color: var(--primary); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; }
+
+/* Runde 26: Momente auf dem Handy als Wischleiste */
+@media (max-width: 600px) {
+  .moments-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--space-2)); padding: 4px var(--space-2) 20px; scroll-padding: 0 var(--space-2); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .moments-grid::-webkit-scrollbar { display: none; }
+  .moments-grid .moment { flex: 0 0 82%; scroll-snap-align: start; }
+}
