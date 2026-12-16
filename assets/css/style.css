@@ -791,3 +791,5 @@ ul.checks li svg { margin-top: 5px; flex-shrink: 0; }
 .hero .kicker { background: var(--blossom); box-shadow: none; }
 /* Runde 31: Hero-Kicker ohne Pille, nur lila Großbuchstaben mit Icon (wie Abschnitts-Labels) */
 .hero .kicker { background: none; box-shadow: none; padding: 0; }
+/* Runde 32: kein warmer Farbfleck im Einstieg (lag hinter „Privat“), Orange erst ab Momente */
+.blob-3 { display: none; }
