@@ -771,3 +771,13 @@ ul.checks li svg { margin-top: 5px; flex-shrink: 0; }
   .moments-grid::-webkit-scrollbar { display: none; }
   .moments-grid .moment { flex: 0 0 82%; scroll-snap-align: start; }
 }
+
+/* Runde 28: Momente-Etiketten wie die Bereichs-Labels der App (Meilensteine) */
+.moment .moment-tag { justify-self: start; border-top: 0; padding: 4px 12px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; }
+.moment .t-food { background: #f1d7b9; color: #6b4a2a; }
+.moment .t-night { background: #f1e5f0; color: #7a55b5; }
+.moment .t-out { background: #cce7f5; color: #2c5a75; }
+.moment .t-dev { background: #f5dce7; color: #8a3d5c; }
+@media (max-width: 600px) {
+  .moments { background: linear-gradient(180deg, var(--background) 0%, var(--warm) 22%, color-mix(in oklch, var(--warm) 70%, var(--background)) 50%, color-mix(in oklch, var(--warm) 25%, var(--background)) 78%, var(--background) 100%); padding-bottom: calc(var(--section-y) + 24px); }
+}
