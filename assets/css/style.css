@@ -781,3 +781,13 @@ ul.checks li svg { margin-top: 5px; flex-shrink: 0; }
 @media (max-width: 600px) {
   .moments { background: linear-gradient(180deg, var(--background) 0%, var(--warm) 22%, color-mix(in oklch, var(--warm) 70%, var(--background)) 50%, color-mix(in oklch, var(--warm) 25%, var(--background)) 78%, var(--background) 100%); padding-bottom: calc(var(--section-y) + 24px); }
 }
+
+/* Runde 29: Hero-Kicker hebt sich ab, Pfirsichton von Momente beginnt später (Desktop) */
+.hero .kicker { background: #fff; box-shadow: 0 1px 3px rgb(60 40 70 / .06), 0 0 0 1px rgb(140 100 180 / .10); }
+@media (min-width: 601px) {
+  .moments { background: linear-gradient(180deg, var(--background) 0%, var(--background) 8%, color-mix(in oklch, var(--warm) 50%, var(--background)) 22%, var(--warm) 38%, var(--warm) 60%, var(--background) 100%); }
+}
+/* Runde 30: Hero-Kicker laut Styleguide (Tags: --secondary oder --blossom). Auf dem --secondary-Verlauf daher --blossom */
+.hero .kicker { background: var(--blossom); box-shadow: none; }
+/* Runde 31: Hero-Kicker ohne Pille, nur lila Großbuchstaben mit Icon (wie Abschnitts-Labels) */
+.hero .kicker { background: none; box-shadow: none; padding: 0; }
