@@ -659,3 +659,29 @@ ul.checks li svg { color: var(--primary); margin-top: 3px; stroke-width: 2.25; }
 .install-cta { margin-top: var(--space-3); }
 @media (max-width: 900px) { .story-grid { gap: var(--space-4); } }
 @media (max-width: 900px), (pointer: coarse) { .install-cta { display: none; } }
+
+/* ---------- Runde 21: Safari-sicher (keine mask-image), ruhigere App-Ausschnitte ---------- */
+/* Einstieg: Verlauf läuft über eine Überlagerung aus, nicht über mask-image (Safari zeigte eine Kante) */
+.hero-bg { -webkit-mask-image: none; mask-image: none; }
+.hero-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  background: linear-gradient(to bottom, rgb(250 248 245 / 0), var(--background)); }
+@supports (color: oklch(0 0 0)) {
+  .hero-bg::after { background: linear-gradient(to bottom, oklch(0.985 0.008 60 / 0), oklch(0.985 0.008 60)); }
+}
+.moments { background: linear-gradient(180deg, var(--background) 0%, var(--warm) 30%, var(--warm) 60%, var(--background) 100%); margin-top: -1px; }
+
+/* App-Ausschnitte: ohne Hintergrundfläche, Flex statt Grid, Ausblenden per Überlagerung */
+.pillar-visual { background: none; padding: 0; border-radius: 0; }
+.pillar-visual::before { content: none; }
+.ui-screen { display: flex; flex-direction: column; gap: 12px; max-width: 360px; }
+.ui-screen > * { flex-shrink: 0; }
+.ui-screen.fade { -webkit-mask-image: none; mask-image: none; max-height: 640px; overflow: hidden; position: relative; }
+.ui-screen.fade::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(254 248 245 / 0), #fef8f5 85%); }
+.ui-label { margin-bottom: 0; }
+.pillar { gap: 80px; }
+.pillar-copy { max-width: 480px; }
+.pillar.reverse .pillar-copy { justify-self: end; }
+@media (max-width: 900px) { .pillar { gap: var(--space-3); } .pillar-copy { max-width: none; } .ui-screen { max-width: 390px; } }
+.ui-more { align-self: flex-start; } .ui-chips, .ui-coll { width: 100%; }
+.pillar > * { min-width: 0; } @media (max-width: 900px) { .pillar { grid-template-columns: minmax(0, 1fr); } }
