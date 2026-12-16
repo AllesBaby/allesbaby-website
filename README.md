@@ -9,7 +9,7 @@ Statische Website (reines HTML/CSS/JS, kein Build-Schritt). Gestaltet nach dem P
 | Datei | Zweck |
 |---|---|
 | `index.html` | Landingpage |
-| `impressum.html`, `datenschutz.html` | Rechtstexte |
+| `impressum.html`, `datenschutz.html` | Rechtstexte – **Platzhalter in [eckigen Klammern] ausfüllen!** |
 | `404.html` | Fehlerseite |
 | `assets/css/style.css` | Alle Styles (Tokens oben = Styleguide) |
 | `assets/js/main.js` | Header-Linie beim Scrollen, Einblend-Effekt |
@@ -19,7 +19,7 @@ Statische Website (reines HTML/CSS/JS, kein Build-Schritt). Gestaltet nach dem P
 | `robots.txt`, `sitemap.xml` | Für Suchmaschinen |
 
 ## Häufige Änderungen
-- **App-Link ändern** (z. B. auf `https://app.allesbabyapp.de`): in `index.html` alle `https://alles-baby.netlify.app` ersetzen.
+- **App-Link ändern:** in allen HTML-Dateien `https://app.allesbabyapp.de` suchen und ersetzen, und `assets/img/qr-app.svg` neu erzeugen.
 - **Andere Domain:** `CNAME`, `robots.txt`, `sitemap.xml` und die `https://allesbabyapp.de`-Angaben im `<head>` der HTML-Dateien anpassen.
 - **Texte:** direkt in `index.html` ändern – jede Sektion ist mit einem Kommentar `<!-- ==== NAME ==== -->` markiert.
 - **Farben/Abstände:** nur die Variablen oben in `style.css` ändern.
