@@ -793,3 +793,29 @@ ul.checks li svg { margin-top: 5px; flex-shrink: 0; }
 .hero .kicker { background: none; box-shadow: none; padding: 0; }
 /* Runde 32: kein warmer Farbfleck im Einstieg (lag hinter „Privat“), Orange erst ab Momente */
 .blob-3 { display: none; }
+
+/* Runde 33: „Und im Alltag“ als dritter Block (Text links, Karten rechts) */
+.alltag-block { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 64px; align-items: start; }
+.alltag-block .pillar-copy { padding-top: 8px; }
+.alltag-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.alltag-card { display: flex; gap: 16px; align-items: flex-start; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgb(60 40 70 / .04), 0 8px 24px -12px rgb(60 40 70 / .12); }
+.alltag-card .icon-badge { width: 48px; height: 48px; flex-shrink: 0; background: var(--secondary); }
+.alltag-card .icon-badge svg { width: 22px; height: 22px; }
+.alltag-card h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.25; margin: 2px 0 4px; }
+.alltag-card p { font-size: 0.9375rem; line-height: 1.5; color: var(--muted-foreground); margin: 0; }
+.alltag-card.is-main { background: linear-gradient(180deg, #f3eefe, #fff); }
+.alltag-card.is-main .icon-badge { background: #fff; }
+@media (max-width: 900px) {
+  .alltag-block { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .alltag-block .pillar-copy { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .alltag-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .alltag-card { padding: 16px; }
+  .alltag-card .icon-badge { width: 44px; height: 44px; }
+}
+@media (min-width: 901px) { .alltag-block { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; } }
+@media (min-width: 601px) { .alltag-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.alltag-card { gap: 14px; padding: 20px 18px; } .alltag-card h4 { hyphens: auto; -webkit-hyphens: auto; }
+.alltag-card h4 { hyphens: manual; -webkit-hyphens: manual; }
+.alltag-card h4 { font-size: 1rem; }
